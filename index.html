@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Atendimento — Casamentos MD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1a17;
+    --ink-soft:#2a2824;
+    --parchment:#faf6ee;
+    --parchment-dim:#f1ead9;
+    --gold:#c9a24b;
+    --gold-deep:#a8842e;
+    --red:#9c3d3d;
+    --line:#3a372f;
+    --text-on-ink:#efe9db;
+    --text-muted:#a89f8c;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text-on-ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+
+  /* ---------- Header ---------- */
+  header{
+    padding:56px 32px 32px;
+    text-align:center;
+    position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(30px, 5vw, 52px);
+    margin:0 0 10px;
+    color:var(--parchment);
+    letter-spacing:-0.01em;
+  }
+  header p.sub{
+    color:var(--text-muted);
+    font-size:15px;
+    max-width:520px;
+    margin:0 auto;
+  }
+  .checker{
+    width:120px;
+    height:10px;
+    margin:24px auto 0;
+    background-image:
+      linear-gradient(45deg, var(--gold) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--gold) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--red) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--red) 75%);
+    background-size:14px 14px;
+    background-position:0 0, 0 7px, 7px -7px, -7px 0px;
+    opacity:.85;
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap{
+    display:grid;
+    grid-template-columns:240px 1fr;
+    max-width:1180px;
+    margin:0 auto;
+    min-height:calc(100vh - 220px);
+  }
+  @media (max-width: 860px){
+    .wrap{grid-template-columns:1fr;}
+    nav.tabs{
+      position:sticky; top:0; z-index:5;
+      flex-direction:row !important;
+      overflow-x:auto;
+      background:var(--ink);
+      border-bottom:1px solid var(--line);
+      padding:14px 16px !important;
+    }
+    nav.tabs button{white-space:nowrap;}
+  }
+
+  nav.tabs{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    padding:32px 16px;
+    border-right:1px solid var(--line);
+  }
+  nav.tabs button{
+    all:unset;
+    cursor:pointer;
+    padding:11px 14px;
+    border-radius:3px;
+    font-size:13.5px;
+    color:var(--text-muted);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transition:background .15s, color .15s;
+  }
+  nav.tabs button .n{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--gold-deep);
+    width:20px;
+  }
+  nav.tabs button:hover{background:var(--ink-soft); color:var(--text-on-ink);}
+  nav.tabs button.active{background:var(--ink-soft); color:var(--parchment); box-shadow:inset 3px 0 0 var(--gold);}
+  nav.tabs button.active .n{color:var(--gold);}
+
+  main{padding:32px 28px 80px;}
+
+  .searchbar{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:11px 14px;
+    margin-bottom:28px;
+  }
+  .searchbar input{
+    all:unset;
+    flex:1;
+    color:var(--text-on-ink);
+    font-size:14px;
+  }
+  .searchbar input::placeholder{color:var(--text-muted);}
+  .searchbar svg{flex-shrink:0; opacity:.6;}
+
+  .section-title{
+    font-family:'Fraunces', serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--parchment);
+    margin:0 0 4px;
+  }
+  .section-desc{
+    color:var(--text-muted);
+    font-size:13.5px;
+    margin:0 0 22px;
+  }
+
+  .card{
+    background:var(--parchment);
+    color:var(--ink);
+    border-radius:8px;
+    padding:20px 22px 18px;
+    margin-bottom:16px;
+    position:relative;
+    box-shadow:0 1px 0 rgba(0,0,0,.25);
+  }
+  .card h3{
+    font-family:'Fraunces', serif;
+    font-size:16px;
+    font-weight:600;
+    margin:0 0 10px;
+    padding-right:90px;
+  }
+  .card .txt{
+    font-size:14.5px;
+    line-height:1.6;
+    white-space:pre-wrap;
+    color:#2c2a24;
+  }
+  .card .txt .ph{
+    color:var(--gold-deep);
+    font-weight:600;
+    background:rgba(201,162,75,.15);
+    padding:0 3px;
+    border-radius:3px;
+  }
+  .copy-btn{
+    position:absolute;
+    top:18px;
+    right:20px;
+    all:unset;
+    cursor:pointer;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--ink);
+    background:transparent;
+    border:1px solid var(--ink);
+    padding:6px 10px;
+    border-radius:4px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    transition:background .15s, color .15s;
+  }
+  .copy-btn:hover{background:var(--ink); color:var(--parchment);}
+  .copy-btn.copied{background:var(--gold-deep); color:var(--parchment); border-color:var(--gold-deep);}
+  .copy-btn svg{width:12px; height:12px;}
+
+  .empty{
+    color:var(--text-muted);
+    font-size:14px;
+    padding:40px 0;
+    text-align:center;
+  }
+
+  footer{
+    text-align:center;
+    padding:28px;
+    color:var(--text-muted);
+    font-size:12px;
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Uso interno · Equipe de atendimento</div>
+  <h1>Guia de Atendimento</h1>
+  <p class="sub">Textos prontos para conversar com leads de casamentos, aniversários e eventos em Maryland. Encontre, personalize os campos em <span style="color:var(--gold)">destaque</span> e copie com um clique.</p>
+  <div class="checker"></div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" id="tabs"></nav>
+  <main>
+    <div class="searchbar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="search" type="text" placeholder="Buscar por palavra-chave (ex: orçamento, data, viagem)…">
+    </div>
+    <div id="content"></div>
+  </main>
+</div>
+
+<footer>Guia interno de atendimento — Casamentos MD · atualize os textos sempre que o processo mudar</footer>
+
+<script>
+const DATA = [
+  {
+    id: "primeiro-contato",
+    label: "Primeiro Contato",
+    desc: "Como responder assim que um lead chega (site, Instagram, indicação).",
+    items: [
+      {
+        title: "Saudação inicial",
+        text: `Oi, [NOME]! Tudo bem? 😊 Muito obrigado(a) pelo seu interesse em registrar o seu casamento com a gente!
+
+Para eu te passar todas as informações certinhas, me conta um pouquinho: qual é a data prevista do casamento e em que cidade/local vai acontecer?`
+      },
+      {
+        title: "Resposta a indicação de outro casal",
+        text: `Oi, [NOME]! Que alegria receber você por indicação do(a) [NOME DE QUEM INDICOU] 💛 Fico muito feliz que o trabalho tenha marcado a experiência deles.
+
+Me conta um pouco sobre o casamento de vocês: já tem data e local definidos?`
+      },
+      {
+        title: "Contato fora do horário comercial",
+        text: `Oi, [NOME]! Obrigado pela mensagem. Nosso atendimento funciona de segunda a sábado, das 9h às 19h (horário de MD). Assim que abrirmos, te respondo com todos os detalhes sobre disponibilidade e pacotes. Até já! 😊`
+      }
+    ]
+  },
+  {
+    id: "qualificacao",
+    label: "Qualificação",
+    desc: "Perguntas para entender o evento antes de falar de valores.",
+    items: [
+      {
+        title: "Coleta de informações do evento",
+        text: `Perfeito! Só mais algumas perguntinhas rápidas para eu te enviar a proposta certa:
+
+1) Data do casamento: [DATA]
+2) Local (venue/endereço ou cidade): [LOCAL]
+3) Número aproximado de convidados: [NÚMERO]
+4) Vocês já têm cerimonialista ou fotógrafo de vídeo contratado?
+5) Como vocês conheceram nosso trabalho?`
+      },
+      {
+        title: "Confirmar se a data está disponível antes de aprofundar",
+        text: `Antes de continuarmos, deixa eu confirmar uma coisa importante: sua data de [DATA] ainda está em aberto para vocês, certo? Pergunto porque gostaria de já verificar aqui a nossa disponibilidade para essa data. 🗓️`
+      }
+    ]
+  },
+  {
+    id: "pacotes",
+    label: "Pacotes e Diferenciais",
+    desc: "Apresentação do trabalho, estilo e o que está incluso.",
+    items: [
+      {
+        title: "Apresentação geral do trabalho",
+        text: `Trabalhamos com um estilo [documental / editorial / atemporal], contando a história real do dia de vocês sem poses forçadas — dos preparativos até a festa.
+
+Todos os nossos pacotes incluem:
+• Cobertura completa do dia (de [X] a [X] horas)
+• Edição profissional de todas as fotos
+• Galeria online privada para baixar em alta resolução
+• Prazo de entrega de [PRAZO]
+
+Quer que eu te envie o portfólio completo e a tabela de pacotes?`
+      },
+      {
+        title: "Diferencial: segundo fotógrafo",
+        text: `Para casamentos com mais de [NÚMERO] convidados, recomendamos incluir o segundo fotógrafo. Assim conseguimos cobrir os dois lados — noivo e noiva se preparando ao mesmo tempo, por exemplo — sem perder nenhum momento importante.`
+      },
+      {
+        title: "Diferencial: álbum físico",
+        text: `Além das fotos digitais, oferecemos a opção de álbum físico impresso, com curadoria das melhores imagens e acabamento premium. É uma lembrança que fica pra sempre, fora da tela do celular. Quer ver alguns modelos?`
+      }
+    ]
+  },
+  {
+    id: "orcamento",
+    label: "Orçamento e Valores",
+    desc: "Como enviar valores e formas de pagamento.",
+    items: [
+      {
+        title: "Envio do orçamento",
+        text: `Com base no que vocês me contaram, preparei uma proposta sob medida para o dia [DATA] 💛
+
+Segue em anexo/link o orçamento com os pacotes disponíveis para essa data. Qualquer dúvida sobre o que está incluso, é só me chamar por aqui!`
+      },
+      {
+        title: "Formas de pagamento",
+        text: `Sobre o pagamento: pedimos um sinal de [VALOR/PORCENTAGEM]% para reservar a data, e o restante pode ser parcelado até [PRAZO] antes do casamento. Aceitamos [Zelle / cartão / transferência]. Quer que eu te envie o link do contrato para revisarem com calma?`
+      },
+      {
+        title: "Lead achou o valor alto",
+        text: `Entendo perfeitamente, [NOME] — investimento em fotografia é uma decisão importante! Posso te mostrar algumas opções de pacotes menores ou formas de parcelamento que caibam melhor no orçamento de vocês. Me conta qual faixa de valor fica mais confortável e eu vejo o que consigo montar. 😊`
+      }
+    ]
+  },
+  {
+    id: "disponibilidade",
+    label: "Disponibilidade",
+    desc: "Confirmação e reserva de data.",
+    items: [
+      {
+        title: "Data disponível",
+        text: `Boa notícia, [NOME]! O dia [DATA] ainda está disponível na nossa agenda 🎉 Como as datas de fim de semana costumam sair rápido, recomendo garantirmos a reserva assim que possível com o sinal + contrato.`
+      },
+      {
+        title: "Data indisponível",
+        text: `[NOME], infelizmente o dia [DATA] já está reservado com outro casal 💔 Mas eu adoraria muito fotografar o casamento de vocês! Tenho disponibilidade nas datas [DATA ALTERNATIVA 1] e [DATA ALTERNATIVA 2] — alguma dessas funcionaria?`
+      },
+      {
+        title: "Data em lista de espera",
+        text: `Posso te colocar na nossa lista de espera para o dia [DATA]. Caso o outro casal cancele, eu te aviso imediatamente. Enquanto isso, quer que eu já te envie a proposta para vocês terem tudo pronto caso a data abra?`
+      }
+    ]
+  },
+  {
+    id: "fechamento",
+    label: "Fechamento",
+    desc: "Passos finais para transformar o lead em cliente.",
+    items: [
+      {
+        title: "Envio de contrato",
+        text: `Que alegria fechar com vocês, [NOME]! 🥂 Segue o link do contrato: [LINK]. É só revisar, assinar digitalmente e enviar o sinal de [VALOR]. Assim que eu confirmar o pagamento, a data de vocês fica 100% garantida na nossa agenda.`
+      },
+      {
+        title: "Confirmação após pagamento do sinal",
+        text: `Recebemos o sinal certinho! ✅ O dia [DATA] está oficialmente reservado para o casamento de vocês. A partir de agora, qualquer dúvida sobre cronograma, locais ou horários é só falar comigo por aqui.`
+      },
+      {
+        title: "Próximos passos pós-fechamento",
+        text: `Antes do grande dia, vamos combinar alguns detalhes importantes:
+1) Cronograma do dia (horários de cerimônia, making of e festa)
+2) Lista de fotos/momentos que não podem faltar
+3) Reunião de alinhamento [PRAZO] antes do casamento
+
+Vou te enviar um formulário simples para preenchermos isso juntos, tudo bem?`
+      }
+    ]
+  },
+  {
+    id: "followup",
+    label: "Follow-up",
+    desc: "Retomar contato com leads que sumiram.",
+    items: [
+      {
+        title: "Lead não respondeu após orçamento",
+        text: `Oi, [NOME]! Passando aqui só para saber se você conseguiu dar uma olhada na proposta que te enviei para o dia [DATA] 😊 Fico à disposição para qualquer ajuste ou dúvida — sem compromisso!`
+      },
+      {
+        title: "Último lembrete antes de liberar a data",
+        text: `Oi, [NOME]! Como a procura para o dia [DATA] tem sido grande, preciso confirmar até [PRAZO] se vocês querem seguir com a reserva, para eu poder organizar a agenda. Me avisa como posso te ajudar a decidir! 💛`
+      },
+      {
+        title: "Reengajamento após muito tempo sem resposta",
+        text: `Oi, [NOME]! Faz um tempinho que conversamos sobre o casamento de vocês. Só passando para saber se ainda estão em busca de fotógrafo(a) e se posso ajudar com alguma informação atualizada. Sem pressão, só quero garantir que vocês tenham tudo o que precisam para decidir! 😊`
+      }
+    ]
+  },
+  {
+    id: "duvidas",
+    label: "Dúvidas Frequentes",
+    desc: "Perguntas comuns sobre prazo, viagem e entrega.",
+    items: [
+      {
+        title: "Prazo de entrega das fotos",
+        text: `O prazo de entrega das fotos editadas é de [PRAZO], via galeria online privada. Assim que ficar pronta, te aviso por aqui e por e-mail com o link de acesso.`
+      },
+      {
+        title: "Cobertura fora de Maryland / viagem",
+        text: `Sim, cobrimos casamentos fora de MD! Para eventos a mais de [DISTÂNCIA/HORAS] do nosso ponto base, aplicamos uma taxa de deslocamento de [VALOR], que já inclui transporte e, se necessário, hospedagem. Me conta o local exato que eu calculo certinho para vocês.`
+      },
+      {
+        title: "Prévia das fotos (sneak peek)",
+        text: `Sim! Em até [PRAZO CURTO] após o casamento, já enviamos uma prévia com [NÚMERO] fotos selecionadas, para vocês matarem a saudade enquanto o material completo é finalizado. 📸`
+      },
+      {
+        title: "Direitos de uso das fotos",
+        text: `Todas as fotos entregues são de vocês, para baixar, imprimir e compartilhar à vontade. A gente só pede que, ao postar nas redes, marquem nosso perfil @[INSTAGRAM] — assim mais casais conhecem o trabalho. 💛`
+      }
+    ]
+  },
+  {
+    id: "outros-eventos",
+    label: "Outros Eventos",
+    desc: "Adaptação dos textos para aniversários e outras festas.",
+    items: [
+      {
+        title: "Primeiro contato — aniversário",
+        text: `Oi, [NOME]! Tudo bem? Obrigado(a) pelo interesse em registrar essa comemoração tão especial 🎉 Me conta: qual é a data e o local da festa, e quantos convidados estão previstos?`
+      },
+      {
+        title: "Apresentação de pacote — aniversário/evento social",
+        text: `Para festas como a de vocês, o pacote inclui cobertura de [X] horas, edição de todas as fotos e galeria online para download em alta resolução, com entrega em [PRAZO]. Quer que eu te envie a tabela de valores para esse tipo de evento?`
+      },
+      {
+        title: "Diferença de atendimento para eventos menores",
+        text: `Para eventos como aniversários e formaturas, também oferecemos pacotes mais enxutos, com cobertura de poucas horas — ideal para quem quer registrar só os momentos principais sem o pacote completo de casamento. Quer que eu monte uma opção assim para vocês?`
+      }
+    ]
+  },
+  {
+    id: "posvenda",
+    label: "Pós-venda",
+    desc: "Agradecimento e relacionamento após o evento.",
+    items: [
+      {
+        title: "Agradecimento logo após o casamento",
+        text: `[NOME], foi uma alegria enorme registrar o casamento de vocês! 🥂 Muito obrigado(a) pela confiança e por nos deixarem fazer parte desse dia tão especial. Em breve envio a prévia das fotos!`
+      },
+      {
+        title: "Entrega da galeria final",
+        text: `Chegou o grande momento! 📸 A galeria completa do casamento de vocês já está disponível: [LINK]. Espero que reviva cada instante ao rever as fotos. Qualquer dúvida sobre download ou impressão, estou por aqui!`
+      },
+      {
+        title: "Pedido de depoimento/indicação",
+        text: `[NOME], se as fotos tocaram o coração de vocês, eu ficaria muito feliz se pudessem deixar um depoimento rapidinho sobre a experiência — isso ajuda demais outros casais a nos conhecerem. E se tiverem amigos se casando, fico muito grato(a) pela indicação! 💛`
+      }
+    ]
+  }
+];
+
+const tabsEl = document.getElementById('tabs');
+const contentEl = document.getElementById('content');
+const searchEl = document.getElementById('search');
+let activeId = DATA[0].id;
+let query = "";
+
+function renderTabs(){
+  tabsEl.innerHTML = DATA.map((cat, i) => `
+    <button data-id="${cat.id}" class="${cat.id === activeId ? 'active' : ''}">
+      <span class="n">${String(i+1).padStart(2,'0')}</span>${cat.label}
+    </button>
+  `).join('');
+  tabsEl.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeId = btn.dataset.id;
+      searchEl.value = "";
+      query = "";
+      render();
+    });
+  });
+}
+
+function highlightPlaceholders(text){
+  const escaped = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return escaped.replace(/\[([^\]]+)\]/g, '<span class="ph">[$1]</span>');
+}
+
+function matches(item, cat){
+  if(!query) return true;
+  const q = query.toLowerCase();
+  return item.title.toLowerCase().includes(q) ||
+         item.text.toLowerCase().includes(q) ||
+         cat.label.toLowerCase().includes(q);
+}
+
+function render(){
+  renderTabs();
+
+  let categoriesToShow = query
+    ? DATA
+    : DATA.filter(c => c.id === activeId);
+
+  let html = "";
+
+  categoriesToShow.forEach(cat => {
+    const items = cat.items.filter(item => matches(item, cat));
+    if(items.length === 0) return;
+
+    html += `<div class="section-title">${cat.label}</div>`;
+    html += `<p class="section-desc">${cat.desc}</p>`;
+    items.forEach((item, idx) => {
+      html += `
+        <div class="card">
+          <h3>${item.title}</h3>
+          <button class="copy-btn" data-text="${encodeURIComponent(item.text)}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar
+          </button>
+          <div class="txt">${highlightPlaceholders(item.text)}</div>
+        </div>
+      `;
+    });
+  });
+
+  if(!html){
+    html = `<div class="empty">Nenhum texto encontrado para "${query}".</div>`;
+  }
+
+  contentEl.innerHTML = html;
+
+  contentEl.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = decodeURIComponent(btn.dataset.text);
+      try{
+        await navigator.clipboard.writeText(text);
+      }catch(e){
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const original = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Copiado!`;
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = original;
+      }, 1600);
+    });
+  });
+}
+
+searchEl.addEventListener('input', (e) => {
+  query = e.target.value.trim();
+  render();
+});
+
+render();
+</script>
+
+</body>
+</html>
